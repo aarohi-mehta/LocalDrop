@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalDrop - P2P LAN File Share</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-900 text-white flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div class="max-w-md w-full bg-slate-800 p-6 rounded-2xl shadow-xl border border-slate-700">
+        <h1 class="text-3xl font-black text-center text-indigo-400 mb-2">🌀 LocalDrop</h1>
+        <p class="text-sm text-slate-400 text-center mb-6">Your Peer ID: <span id="my-id" class="font-mono text-emerald-400 font-bold">Connecting...</span></p>
+
+        <div class="mb-6">
+            <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3">Peers on your Wi-Fi</h2>
+            <div id="peers-container" class="space-y-2">
+                <p class="text-sm text-slate-500 italic">Waiting for peers to join your local network...</p>
+            </div>
+        </div>
+
+        <div id="transfer-box" class="hidden bg-slate-900 p-4 rounded-xl border border-slate-700">
+            <h3 class="text-sm font-bold text-indigo-300 mb-2">Send File to: <span id="target-peer-name"></span></h3>
+            <input type="file" id="file-input" class="block w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer"/>
+            <div class="w-full bg-slate-700 h-2 rounded-full mt-4 overflow-hidden hidden" id="progress-bar-container">
+                <div id="progress-bar" class="bg-emerald-500 h-full w-0 transition-all duration-100"></div>
+            </div>
+            <p id="status-text" class="text-xs text-slate-400 mt-2 text-center"></p>
+        </div>
+    </div>
+
+    <script src="client.js"></script>
+</body>
+</html>
